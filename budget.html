@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build, submit and revise a production budget for a colleague campaign.">
+<title>Production Budget Challenge</title>
+<style>
+:root{color-scheme:light;--ink:#211831;--muted:#51485f;--purple:#4700a3;--dark:#310774;--line:#dcd3e8;--background:#f6f3fa;--light:#eee5fa;--mint:#ddf8ef;--green:#145546;--peach:#fff0eb;--warning:#772d23;font-family:Aptos,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--background)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}p{line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7700ed;outline-offset:2px}button[hidden],[hidden]{display:none!important}.wrap{width:min(1130px,100% - 48px);margin-inline:auto}
+.top{background:white;border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}.brand{color:var(--purple);font-weight:800}.context{font-size:.9rem;text-align:right;color:var(--muted)}
+.hero{background:var(--dark);color:white;padding:31px 0;border-bottom:4px solid #1fd1bd}.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center}.hero h1{font-size:clamp(2rem,5vw,3.45rem);letter-spacing:-.055em;line-height:1.02;margin:7px 0 11px}.hero p{color:#f5edff}.hero aside{border-left:1px solid #b299d5;padding-left:22px}.hero aside p+p{margin-top:6px}.kicker{text-transform:uppercase;letter-spacing:.1em;font-size:.83rem;font-weight:750;color:#c4f8ec}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;margin:19px 0}.steps li{font-weight:700;border-bottom:3px solid var(--line);padding:9px 10px;color:var(--muted)}.steps li[aria-current=step]{color:var(--purple);background:var(--light);border-color:var(--purple)}
+.mail-notice{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}.mail-notice p{margin:0;font-weight:750}.mail-notice .button{margin:0}.sheet,.review{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.sheet-header,.review{padding:20px 22px}.sheet-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.sheet h2,.review h2{font-size:1.65rem;letter-spacing:-.035em}.muted{color:var(--muted)}.sheet-header p{margin-top:4px}.sheet-header button{flex:none}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--purple);border-radius:7px;color:var(--purple);background:white;min-height:44px;padding:8px 14px;font-weight:740;text-align:center;text-decoration:none}.button:hover{background:#f0e8fc}.button.primary{background:var(--purple);color:white}.button.primary:hover{background:#350080}
+table{width:100%;border-collapse:collapse;table-layout:fixed}thead{background:#ede4f7;color:#36125f;text-align:left}th,td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:middle}thead th:first-child,tbody th, .totals th{padding-left:22px;border-left:0}thead th:last-child,tbody td:last-child,.totals td{padding-right:22px;border-right:0}tbody th{font-weight:700}tbody tr:nth-child(even){background:#fcfaff}td input,td select{max-width:100%;width:100%;min-height:39px;border:1px solid #a78fbd;border-radius:5px;background:white;padding:5px 7px;color:var(--ink)}td input{font-variant-numeric:tabular-nums;text-align:right}td select:disabled,td input:disabled{color:var(--ink);background:#f4eff9;opacity:1}td:last-child,thead th:last-child,.totals td{text-align:right;font-variant-numeric:tabular-nums}.amount{font-weight:700;white-space:nowrap}.fixed{color:var(--muted);font-size:.91rem}.cell-label{display:none}
+.budget-footer{display:grid;grid-template-columns:1fr minmax(280px,.7fr);gap:18px;padding:14px 22px 19px;background:#faf7fd}.budget-note{align-self:start;color:var(--muted);font-size:.94rem}.budget-note p+p{margin-top:6px}.totals{margin:0}.totals div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}.totals dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}.totals .major{border-top:1px solid var(--line);margin-top:5px;padding-top:8px;font-weight:800}.totals input{width:65px;min-height:38px;border:1px solid #a78fbd;border-radius:5px;background:white;color:var(--ink);padding:4px 6px}.totals .over{color:var(--warning)}.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.message{padding:14px 16px;margin:0 0 13px;border-left:4px solid var(--purple);background:var(--light);border-radius:8px}.message h2,.message h3{font-size:1.1rem}.message p,.message ul{margin-top:5px}.message ul{margin-bottom:0;padding-left:22px}.message li+li{margin-top:4px}.message .button{margin-top:10px}.message.returned{border-color:#ab4633;background:var(--peach)}.message.approved{border-color:#147359;background:var(--mint)}.message p:first-child{margin-top:0}.sender{font-size:.87rem;font-weight:750;color:var(--muted);margin-bottom:3px}.status-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.status-head .sender{flex:none}
+.review{padding-bottom:0}.review>.message{margin:14px 0}.review table th:first-child,.review table td:first-child{padding-left:10px}.review table th:last-child,.review table td:last-child{padding-right:10px}.review table td{text-align:left}.review .item{width:50%}.review ul{margin:6px 0 12px;padding-left:21px}.review li{margin:4px 0}.review .actions{margin:16px -22px 0}.itemised{margin:15px 0;color:var(--muted)}.itemised summary{cursor:pointer;color:var(--purple);font-weight:700;min-height:40px;padding:8px 0}
+footer{padding:17px 0 25px;color:var(--muted);font-size:.88rem}
+dialog{color:var(--ink);background:white;border:1px solid var(--line);border-radius:12px;padding:20px;width:min(620px,100% - 28px);max-height:calc(100dvh - 35px);overflow:auto}dialog::backdrop{background:#211831aa}dialog h2{font-size:1.55rem}dialog p{margin-top:6px}dialog dl{margin:12px 0}dialog dl div{padding:7px 0;border-top:1px solid var(--line)}dialog dt{font-weight:750;color:var(--purple)}dialog dd{margin:3px 0 0;color:var(--ink)}dialog .actions{padding:12px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.sheet-tools{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+#production-brief{width:min(940px,100% - 28px);padding:clamp(20px,4vw,40px)}
+#production-brief p,#production-brief li{line-height:1.65}
+#production-brief>p,#production-brief .brief-section{max-width:78ch}
+#production-brief>h2+p{margin-top:12px}
+.brief-section{margin:clamp(22px,3vw,32px) 0}
+.brief-section h3{font-size:1.1rem;color:var(--purple)}
+.brief-section h3+p,.brief-section ul{margin-top:12px}
+.brief-section ul{margin-bottom:0;padding-left:23px}
+.brief-section li{padding-left:3px}
+.brief-section li+li{margin-top:12px}
+#production-brief .actions{margin-top:24px;padding-top:18px}
+#rate-card{width:min(860px,100% - 28px);padding:clamp(16px,4vw,30px)}
+#rates-content>p{margin-top:10px;color:var(--muted)}
+#rates-content dl{margin:18px 0 8px}
+#rates-content dl>div{padding:13px 0}
+#rates-content dd{margin-top:5px;line-height:1.55}
+#manager-email{padding:0;width:min(620px,100% - 24px)}.email-header{background:var(--light);padding:15px clamp(15px,4vw,23px);border-bottom:1px solid var(--line)}.email-header h2{font-size:clamp(1.3rem,4vw,1.6rem);line-height:1.2;margin:4px 0 12px}.email-header dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 10px;margin:0;font-size:.92rem}.email-header dt{color:var(--muted);font-weight:700}.email-header dd{margin:0}.email-body{padding:12px clamp(15px,4vw,23px) 16px}.email-body p{margin:0 0 10px}.email-body p:last-child{margin:0}.email-actions{padding:12px clamp(15px,4vw,23px);background:#faf7fd}.email-role{color:var(--muted);font-size:.88rem}
+@media(max-width:700px){.wrap{width:calc(100% - 24px)}.hero .wrap{grid-template-columns:1fr;gap:13px}.hero{padding:20px 0}.hero aside{padding-left:12px}.sheet-header{padding:14px;flex-wrap:wrap}.budget-footer{grid-template-columns:1fr;padding:12px 14px;gap:6px}.actions,.review{padding-inline:14px}.review .actions{margin-inline:-14px}.sheet table,.sheet tbody{display:block}.sheet thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.sheet tr{display:grid;grid-template-columns:1fr 1fr;width:100%;border-top:1px solid var(--line);padding:6px 9px}.sheet tbody th{grid-column:1/-1;padding:4px 5px}.sheet tbody td,.sheet tbody th{border:0}.sheet tbody td{padding:4px 5px}.sheet td:nth-child(2){grid-column:1/-1}.sheet td:last-child{text-align:left}.cell-label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:2px}.sheet td:last-child{grid-column:1/-1;display:flex;justify-content:space-between}.steps{margin-block:12px}.steps li{font-size:.9rem;padding:7px 5px}.review th,.review td{padding:6px;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">Bauer Academy</span><span class="context">Module 8 · Workshop 2</span></div></header>
+<section class="hero" aria-labelledby="title"><div class="wrap">
+ <div><div class="kicker">Production budgeting · 10 minutes</div><h1 id="title">Production Budget Challenge</h1><p>Build a budget for a national organisation’s colleague campaign launching a new service. You have £5,000, including contingency.</p></div>
+ <aside aria-label="Campaign deliverables"><p><strong>Deliver</strong> a 90-second flagship film, three short contributor stories, a behind-the-scenes clip and supporting copy.</p><p>Launch in three weeks. Release the supporting films over the following two weeks. All films need captions, rights clearance and approval.</p></aside>
+</div></section>
+<main class="wrap">
+ <ol class="steps" aria-label="Budget stages"><li id="step-build" aria-current="step">Draft budget</li><li id="step-revise">Revise budget</li><li id="step-review">Delivery debrief</li></ol>
+ <section id="event" class="message" aria-labelledby="event-title" tabindex="-1" hidden></section>
+ <div id="inbox" class="message mail-notice" hidden><p id="mail-status"></p><button id="open-email" class="button" type="button">Read manager’s email</button></div>
+ <section class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-header"><div><h2 id="sheet-title" tabindex="-1">Draft production budget</h2><p class="muted">Open the rate card, choose your resources, then enter quantities and VAT-inclusive unit rates. Leave unused rows blank.</p></div><div class="sheet-tools"><button id="brief-button" class="button" type="button" aria-haspopup="dialog">Brief</button><button id="rate-button" class="button" type="button" aria-haspopup="dialog">Open rate card</button></div></div>
+  <table aria-label="Production budget worksheet">
+   <colgroup><col style="width:25%"><col style="width:25%"><col style="width:14%"><col style="width:17%"><col style="width:19%"></colgroup>
+   <thead><tr><th scope="col">Cost line</th><th scope="col">Resource / basis</th><th scope="col">Quantity</th><th scope="col">Unit rate (£)</th><th scope="col">Cash total</th></tr></thead>
+   <tbody id="grid"></tbody>
+  </table>
+  <div class="budget-footer">
+   <div class="budget-note"><p id="internal-time"></p><p>Internal producer and copywriter available at £0 cash. Schedule their time and allow for approvals.</p></div>
+   <dl class="totals">
+    <div><dt>Cash subtotal</dt><dd id="subtotal"></dd></div>
+    <div><dt><label for="percent">Contingency %</label> <input id="percent" type="number" min="0" max="20" step="1" inputmode="numeric" value="10" aria-describedby="percent-hint"><span class="sr-only" id="percent-hint">Enter a whole number from 0 to 20</span></dt><dd id="contingency"></dd></div>
+    <div class="major"><dt>Total budgeted</dt><dd id="total"></dd></div>
+    <div><dt>Remaining from £5,000</dt><dd id="remaining"></dd></div>
+   </dl>
+  </div>
+  <div class="actions"><button id="submit" class="button primary" type="button">Submit to production manager</button><button class="button" type="button" data-restart>Restart</button></div>
+ </section>
+ <section id="review" class="review" aria-labelledby="review-title" hidden>
+  <h2 id="review-title" tabindex="-1">Delivery debrief</h2><p class="muted">Compare the first approved budget with the final plan and consider what the budget meant for the campaign.</p>
+  <div id="reaction" class="message"></div>
+  <div id="comparison"></div>
+  <h3>Discuss with your group · 5 minutes</h3><ul id="discussion"></ul>
+  <div class="actions"><button class="button" type="button" data-restart>Restart</button></div>
+ </section>
+ <footer><p>Illustrative training rates, including VAT. K1 · Setting a budget to produce content.</p></footer>
+ <div id="announcer" class="sr-only" role="status" aria-atomic="true"></div>
+</main>
+<dialog id="manager-email" aria-labelledby="email-subject">
+ <header class="email-header">
+  <p class="sender">Email from your production manager</p>
+  <h2 id="email-subject" tabindex="-1"></h2>
+  <dl><dt>From</dt><dd>Alex Morgan <span class="email-role">· Production Manager</span></dd><dt>To</dt><dd>Campaign producer</dd></dl>
+ </header>
+ <div id="email-body" class="email-body"></div>
+ <div class="actions email-actions">
+  <button id="email-back" class="button" type="button">Back to budget</button>
+  <button id="email-next" class="button primary" type="button" hidden></button>
+ </div>
+</dialog>
+<dialog id="production-brief" aria-labelledby="brief-title">
+ <h2 id="brief-title" tabindex="-1" autofocus>Production brief</h2>
+ <p>A national organisation is launching a new service. Plan a video-led campaign for colleagues within <strong>£5,000 including contingency</strong>.</p>
+ <section class="brief-section" aria-labelledby="brief-deliverables">
+  <h3 id="brief-deliverables">Deliverables and deadline</h3>
+  <p>Deliver a 90-second flagship film, three short contributor stories, a behind-the-scenes clip and supporting copy. Launch in three weeks and release the supporting films over the following two weeks.</p>
+ </section>
+ <section class="brief-section" aria-labelledby="brief-requirements">
+  <h3 id="brief-requirements">What your budget needs to cover</h3>
+  <ul>
+   <li><strong>At least 2 filming days</strong> across internal and external crew. One day covers up to two contributors.</li>
+   <li><strong>At least 4 editing days</strong> across internal and external editors to finish all five films.</li>
+   <li><strong>One location booking</strong>, plus travel for every filming day and venue filming support where required.</li>
+   <li><strong>Rights-cleared music and assets, captions and checks</strong> for all five films. Allow time for approvals.</li>
+  </ul>
+ </section>
+ <p>Use the rate card to check which resources are available, how many days you can book and what each venue costs.</p>
+ <form method="dialog" class="actions"><button class="button primary">Go to budget</button></form>
+</dialog>
+<dialog id="rate-card" aria-labelledby="rate-title">
+ <h2 id="rate-title" tabindex="-1" autofocus>Production rate card</h2><div id="rates-content"></div>
+ <form method="dialog" class="actions"><button class="button primary">Back to budget</button></form>
+</dialog>
+<dialog id="restart-dialog" aria-labelledby="restart-title">
+ <h2 id="restart-title">Start again?</h2><p>This clears the worksheet, approvals and changes, and resets contingency to 10%.</p>
+ <form method="dialog" class="actions"><button class="button" value="cancel" autofocus>Keep my budget</button><button class="button primary" value="reset">Restart activity</button></form>
+</dialog>
+<script>
+'use strict';
+
+const cap = 500000;
+const venues = {
+ city: {
+   label:'City Centre Offices', hire:38000, travel:6500, support:14000,
+   journey:'15 minutes each way. The goods lift and restricted loading bay require a venue technician on every filming day.',
+   late:{support:24000},
+   update:'The loading bay at City Centre Offices will close during the shoot. The venue requires two technicians to bring kit in through a different entrance.'
+ },
+ studio: {
+   label:'Riverside Studio', hire:59000, travel:10500, support:0,
+   journey:'35 minutes each way. The hire includes level kit access and loading support.',
+   late:{hire:73000},
+   update:'Riverside Studio has lost its weekday slot. It can still fit you in before the deadline, but the remaining slot is at the weekend.'
+ },
+ rural: {
+   label:'Moorfield Hall', hire:23000, travel:22500, support:0,
+   journey:'90 minutes each way. Load-in and parking are straightforward, but longer journeys leave less time with contributors.',
+   late:{travel:32000, journey:'120 minutes each way via the diversion. Allow for the longer journey when scheduling contributors.'},
+   update:'Roadworks block the shortest route to Moorfield Hall. The diversion adds 30 minutes each way and the crew transport quote has increased.'
+ }
+};
+const rows = [
+ {key:'extFilm', label:'External filming', unit:'days', fixed:'Freelance crew · days', rate:70000, max:3},
+ {key:'intFilm', label:'Internal filming', unit:'days', fixed:'Colleague · days', rate:0, max:1},
+ {key:'extEdit', label:'External editing', unit:'days', fixed:'Freelance editor · days', rate:40000, max:5},
+ {key:'intEdit', label:'Internal editing', unit:'days', fixed:'Colleague · days', rate:0, max:2},
+ {key:'location', label:'Location', unit:'booking', options:Object.fromEntries(Object.entries(venues).map(([key,venue]) => [key,venue.label])), max:1},
+ {key:'travel', label:'Travel', unit:'days', fixed:'Location rate · per filming day', max:4},
+ {key:'siteSupport', label:'Venue filming support', unit:'days', fixed:'If required · per filming day', max:4},
+ {key:'assets', label:'Music and assets', unit:'package', options:{paid:'Paid package',free:'Approved free assets'}, rate:25000, max:1},
+ {key:'access', label:'Captions and checks', unit:'package', options:{paid:'Original external supplier',internal:'Internal colleague',rush:'Replacement supplier'}, rate:30000, max:1},
+ {key:'motion', label:'Motion graphics', unit:'package', fixed:'Optional package', rate:40000, max:1}
+];
+const currency = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+const money = value => currency.format(value / 100);
+const id = name => document.getElementById(name);
+const lookup = Object.fromEntries(rows.map(row => [row.key,row]));
+const prices = { rush:47500, lateFilming:85000 };
+let phase = 0;
+let disruption = '';
+let approved = [];
+let announcement;
+
+const messages = {
+ captions:{ title:'Your captions plan has fallen through', body:'The internal colleague has been reassigned. The original external supplier is now fully booked. A replacement supplier can caption and check all five films. Open the updated rate card and revise the captions line. Your original entries are still in the worksheet so you can see what changed.' },
+ editor:{ title:'Your internal editor has been reassigned', body:'Internal editing is no longer available. Your original entries are still in the worksheet. Set the internal editing quantity to 0 or leave it blank. Move any editing days you still need to the external editing line before resubmitting.' },
+ crew:{ title:'The filming supplier has changed its quote', body:'The external crew now charges a higher day rate. Check the updated rate card and revise your estimate. You can also reconsider the mix of internal and external filming.' }
+};
+
+function available(row, option) {
+ if (row.key === 'access') {
+   if (option === 'rush') return phase >= 1 && disruption === 'captions';
+   return !(phase >= 1 && disruption === 'captions');
+ }
+ return true;
+}
+
+function venueQuote(key) {
+ const venue = venues[key];
+ if (venue && phase >= 2 && approved[1].byKey.location.option === key) return { ...venue, ...venue.late };
+ return venue;
+}
+
+function expectedRate(row, option, venue) {
+ if (row.key === 'location') return venue?.hire;
+ if (row.key === 'travel') return venue?.travel;
+ if (row.key === 'siteSupport') return venue?.support;
+ if (row.key === 'extFilm' && phase >= 1 && disruption === 'crew') return prices.lateFilming;
+ if (option === 'rush') return prices.rush;
+ if (option === 'free' || option === 'internal') return 0;
+ return row.rate;
+}
+
+function drawGrid() {
+ for (const row of rows) {
+   const {key,label,options,fixed,unit} = row;
+   const select = options ? '<select id="option-' + key + '" aria-label="' + label + ' resource"><option value="">Choose option</option>' +
+      Object.entries(options).map(([value,name]) => '<option value="' + value + '">' + name + '</option>').join('') + '</select>' : '<span class="fixed">' + fixed + '</span>';
+   id('grid').insertAdjacentHTML('beforeend','<tr><th scope="row">' + label + '</th><td>' + select +
+      '</td><td><span class="cell-label" aria-hidden="true">Quantity</span><input type="number" min="0" step="1" inputmode="numeric" id="qty-' + key +
+      '" aria-label="' + label + ' quantity' + (unit ? ' in ' + unit : '') + '" placeholder="—"></td><td><span class="cell-label" aria-hidden="true">Unit rate (£)</span>' +
+      '<input type="number" min="0" step="0.01" inputmode="decimal" id="rate-' + key + '" aria-label="' + label +
+      ' unit rate in pounds" placeholder="—"></td><td><span class="cell-label" aria-hidden="true">Cash total</span><span class="amount" id="amount-' + key + '">—</span></td></tr>');
+ }
+}
+drawGrid();
+
+function readWorksheet() {
+ return rows.map(row => {
+   const qty = id('qty-' + row.key);
+   const rate = id('rate-' + row.key);
+   const option = id('option-' + row.key)?.value ?? '';
+   const quantity = qty.valueAsNumber;
+   const pence = Math.round(rate.valueAsNumber * 100);
+   const noQuantity = (!qty.value || quantity === 0) && !qty.validity.badInput;
+   const editorUnavailable = row.key === 'intEdit' && disruption === 'editor' && phase >= 1;
+   const unused = noQuantity && (editorUnavailable || row.key === 'siteSupport' || (!rate.value && !option && !rate.validity.badInput));
+   const numbers = qty.validity.valid && rate.validity.valid && Number.isFinite(quantity) && Number.isFinite(pence);
+   return { ...row, option, quantity, pence, unused, numbers, amount: numbers ? quantity * pence : 0 };
+ });
+}
+
+function calculate() {
+ const items = readWorksheet();
+ const subtotal = items.reduce((sum,row) => sum + row.amount,0);
+ const percent = id('percent').valueAsNumber;
+ const validPercent = id('percent').validity.valid && Number.isFinite(percent);
+ const contingency = validPercent ? Math.round(subtotal * percent / 100) : 0;
+ const total = subtotal + contingency;
+ const byKey = Object.fromEntries(items.map(item => [item.key,item]));
+ const count = key => Math.max(0,byKey[key].quantity || 0);
+ const internal = { filming:count('intFilm'), editing:count('intEdit'), captions:byKey.access.option === 'internal' ? count('access') * 0.5 : 0 };
+ return { items, byKey, subtotal, percent, validPercent, contingency, total, remaining:cap-total, internal };
+}
+
+function internalText({filming,editing,captions}) {
+ const total = filming + editing + captions;
+ return 'Internal time · ' + total + (total === 1 ? ' day' : ' days') + ' (filming ' + filming + ', editing ' + editing + ', captions/checks ' + captions + ').';
+}
+
+function renderTotals(announce = false) {
+ const plan = calculate();
+ for (const item of plan.items) id('amount-' + item.key).textContent = !item.unused && item.numbers ? money(item.amount) : '—';
+ for (const key of ['subtotal','contingency','total','remaining']) id(key).textContent = money(plan[key]);
+ if (!plan.validPercent) {
+   for (const key of ['contingency','total','remaining']) id(key).textContent = '—';
+ }
+ id('remaining').classList.toggle('over', plan.validPercent && plan.remaining < 0);
+ id('internal-time').textContent = internalText(plan.internal);
+ if (announce) {
+   clearTimeout(announcement);
+   announcement = setTimeout(() => {
+     id('announcer').textContent = plan.validPercent ? 'Total ' + money(plan.total) + '. Remaining cash ' + money(plan.remaining) + '.' : 'Enter a contingency percentage between 0 and 20.';
+   },300);
+ }
+}
+id('grid').addEventListener('input', () => renderTotals(true));
+id('percent').addEventListener('input', () => renderTotals(true));
+
+function applyAvailability() {
+ for (const row of rows.filter(row => row.options)) {
+   const select = id('option-' + row.key);
+   for (const choice of select.options) {
+     if (!choice.value) continue;
+     const enabled = available(row,choice.value);
+     choice.disabled = !enabled;
+     choice.hidden = !enabled && !choice.selected;
+     choice.textContent = row.options[choice.value] + (!enabled && choice.selected ? ' (unavailable)' : '');
+   }
+ }
+}
+
+function managerChecks(plan) {
+ const worksheet = [];
+ const coverage = [];
+ const budget = [];
+ const active = key => plan.byKey[key].quantity > 0;
+ const venue = venueQuote(plan.byKey.location.option);
+ const quantityWithUnit = (amount, unit) => amount + ' ' + (unit === 'days' ? 'day' : unit) + (amount === 1 ? '' : 's');
+ for (const row of plan.items) {
+   if (row.unused) continue;
+   if (row.key === 'intEdit' && disruption === 'editor' && phase >= 1) {
+     worksheet.push('Internal editing is no longer available. Please set the internal editing quantity to 0 or leave it blank, and cover any remaining days with external editing.');
+     continue;
+   }
+   if (row.options && (!row.option || !available(row,row.option))) {
+     worksheet.push(row.option ?
+       'The option you’ve put down for ' + row.label.toLowerCase() + ' is no longer available. Can you use one of the options on the updated rate card?' :
+       'Can you confirm which option you’re budgeting for on the ' + row.label.toLowerCase() + ' line?');
+     continue;
+   }
+   if (row.key === 'siteSupport' && venue?.support === 0) {
+     worksheet.push(venue.label + ' includes filming support. Set Venue filming support to 0 days or leave it blank.');
+     continue;
+   }
+   const max = row.max;
+   if (Number.isInteger(row.quantity) && row.quantity > max) {
+     let note = 'You’ve budgeted ' + quantityWithUnit(row.quantity,row.unit) + ' for ' + row.label.toLowerCase() +
+       ', but the limit is ' + quantityWithUnit(max,row.unit) + '. Please revise that line.';
+     if (row.key === 'intEdit') note += ' If you still need the extra editing time, check what the external editor would cost.';
+     worksheet.push(note);
+     continue;
+   }
+   if (!row.numbers || row.quantity < 1) {
+     worksheet.push('Could you check the ' + row.label.toLowerCase() + ' line? I need ' + (max === 1 ? 'one unit' : 'a whole quantity between 1 and ' + max) +
+       ' and a unit rate. If you’re using a free option, enter £0.00. If the line is unused, please clear it.');
+     continue;
+   }
+   const rate = expectedRate(row,row.option,venue);
+   if (rate !== undefined && row.pence !== rate) {
+     const venueLine = venue && ['location','travel','siteSupport'].includes(row.key);
+     worksheet.push('You’ve entered ' + money(row.pence) + ' as the unit rate for ' + row.label.toLowerCase() +
+       '. ' + (venueLine ? 'For ' + venue.label + ', the current rate is ' : 'The current rate card has it at ') + money(rate) + '.');
+   }
+ }
+
+ const quantity = key => plan.byKey[key].quantity || 0;
+ const filming = quantity('extFilm') + quantity('intFilm');
+ const editing = quantity('extEdit') + (phase >= 1 && disruption === 'editor' ? 0 : quantity('intEdit'));
+ if (filming < 2) coverage.push(filming === 1 ?
+   'I can see one filming day in the draft. That covers two contributors, so we need another day to capture the third story.' :
+   'I can’t see the two filming days we need to capture all three contributor stories.');
+ if (editing < 4) coverage.push(editing > 0 ?
+   'You’ve allowed ' + editing + (editing === 1 ? ' day' : ' days') + ' for editing. We’ll need four to finish all five films.' :
+   'Could you put in four editing days to cover all five films?');
+ if (!active('location')) coverage.push('I couldn’t see a location booking. Could you add one?');
+ if (filming > 0 && quantity('travel') !== filming) coverage.push('You’ve budgeted for ' + filming + (filming === 1 ? ' filming day' : ' filming days') +
+   ' but entered ' + quantity('travel') + ' for travel. Please allow travel for every shoot day, including internal crew days.');
+ if (venue?.support && filming > 0 && quantity('siteSupport') !== filming) {
+   coverage.push(venue.label + ' requires venue filming support on each shoot day. Please budget for ' +
+     quantityWithUnit(filming,'days') + ' at ' + money(venue.support) + ' per day, including internal filming days.');
+ }
+ if (!active('assets')) coverage.push('Could you include rights-cleared music and assets? The approved free package is an option.');
+ if (!active('access')) coverage.push('I couldn’t see an allowance for captions and checks. Can you add cover for all five films?');
+ if (Number.isInteger(plan.percent) && plan.percent > 20) budget.push('You’ve set contingency at ' + plan.percent +
+   '%. We can allow up to 20%, so please bring it within that limit.');
+ else if (!plan.validPercent) budget.push('Please enter contingency as a whole percentage between 0 and 20 so I can check the total.');
+ else if (plan.remaining < 0) budget.push('With contingency included, this comes to ' + money(plan.total) + '. That’s ' +
+   money(-plan.remaining) + ' over our £5,000 limit. Can you bring it back within budget?');
+ return [...budget, ...coverage, ...worksheet];
+}
+
+function showEvent(kind) {
+ const event = id('event');
+ const venue = kind === 'location' ? venueQuote(approved[1].byKey.location.option) : undefined;
+ const message = venue ? {
+   title:'Your location quote has changed',
+   body:venue.update + ' Check the updated rate card. Compare keeping the booking with switching venues, including what changes on the travel and filming support lines.'
+ } : messages[kind];
+ event.className = 'message';
+ event.innerHTML = '<p class="sender">Production update · ' + (phase === 1 ? 'Before bookings' : 'Before the shoot') + '</p><h2 id="event-title">' + message.title + '</h2><p>' + message.body + '</p>';
+ event.hidden = false;
+ event.focus();
+}
+
+function setProgress(value) {
+ for (const step of ['build','revise','review']) {
+   if (value === step) id('step-' + step).setAttribute('aria-current','step');
+   else id('step-' + step).removeAttribute('aria-current');
+ }
+}
+
+function setLocked(locked) {
+ for (const control of id('sheet').querySelectorAll('input,select')) control.disabled = locked;
+ id('submit').hidden = locked;
+}
+
+const mail = id('manager-email');
+
+function openManagerEmail() {
+ mail.showModal();
+ id('email-subject').focus();
+}
+id('open-email').addEventListener('click', openManagerEmail);
+mail.addEventListener('cancel', event => {
+ event.preventDefault();
+ mail.close();
+ id('open-email').focus();
+});
+id('email-back').addEventListener('click', () => {
+ mail.close();
+ id('sheet-title').focus();
+});
+id('email-next').addEventListener('click', () => {
+ if (!mail.open) return;
+ mail.close();
+ advance();
+});
+
+function submit() {
+ clearTimeout(announcement);
+ const plan = calculate();
+ const notes = managerChecks(plan);
+ const accepted = notes.length === 0;
+ const reviewLabel = ['First draft','Revised budget','Final budget'][phase];
+ id('inbox').className = 'message mail-notice ' + (accepted ? 'approved' : 'returned');
+ id('mail-status').textContent = accepted ? 'Budget approved' : 'Revisions requested';
+ id('email-subject').textContent = 'Re: Campaign production budget · ' + (accepted ? 'Approved' : 'A few changes');
+ const paragraphs = ['Hi,', 'Thanks for sending over the ' + reviewLabel.toLowerCase() + '.'];
+ if (accepted) {
+   const headroom = plan.remaining === 0 ? 'That uses the full £5,000.' : 'That leaves ' + money(plan.remaining) + ' of the £5,000 unallocated.';
+   paragraphs[1] += ' I’ve checked the figures and can approve ' + money(plan.total) + ' including contingency. ' + headroom;
+   if (plan.percent === 0) paragraphs.push('You haven’t set aside a contingency, so come back to me if a quote changes or we need to add anything.');
+   else if (plan.percent < 10) paragraphs.push('With ' + plan.percent + '% set aside for contingency, please flag any change in costs early.');
+   if (phase === 0) paragraphs.push('This gives us a budget to work from before we confirm any bookings.');
+   if (phase === 1) paragraphs.push('I’m happy with how you’ve covered the change. We can work from this version for now.');
+   if (phase === 2) paragraphs.push('We can use this version to go ahead with production.');
+   approved[phase] = plan;
+   setLocked(true);
+ } else {
+   paragraphs.push(...notes,'Could you send me the updated sheet when you’ve made those changes?');
+ }
+ paragraphs.push('Thanks,','Alex');
+ id('email-body').replaceChildren(...paragraphs.map(textContent => Object.assign(document.createElement('p'),{textContent})));
+ id('email-back').textContent = accepted ? 'Back to budget' : 'Revise budget';
+ id('email-next').hidden = !accepted;
+ id('email-next').textContent = ['See what changes before booking','Continue to the next update','Go to delivery debrief'][phase];
+ id('inbox').hidden = false;
+ openManagerEmail();
+}
+
+function advance() {
+ id('inbox').hidden = true;
+ if (phase === 2) { renderReview(); return; }
+ if (phase === 0) {
+   const initial = approved[0];
+   if (initial.byKey.access.option === 'internal') disruption = 'captions';
+   else if (initial.byKey.intEdit.quantity > 0) disruption = 'editor';
+   else disruption = 'crew';
+ }
+ phase += 1;
+ setProgress('revise');
+ setLocked(false);
+ applyAvailability();
+ id('sheet-title').textContent = 'Revised production budget';
+ id('submit').textContent = 'Resubmit to production manager';
+ showEvent(phase === 1 ? disruption : 'location');
+}
+id('submit').addEventListener('click', submit);
+
+const brief = id('production-brief');
+const briefButton = id('brief-button');
+briefButton.addEventListener('click', () => brief.showModal());
+brief.addEventListener('close', () => briefButton.focus());
+
+const rateCard = id('rate-card');
+function isRateCardBackdrop(event) {
+ if (event.target !== rateCard) return false;
+ const bounds = rateCard.getBoundingClientRect();
+ return event.clientX < bounds.left || event.clientX > bounds.right ||
+   event.clientY < bounds.top || event.clientY > bounds.bottom;
+}
+let startedOnBackdrop = false;
+rateCard.addEventListener('pointerdown', event => {
+ startedOnBackdrop = isRateCardBackdrop(event);
+});
+rateCard.addEventListener('click', event => {
+ if (startedOnBackdrop && isRateCardBackdrop(event)) rateCard.close();
+ startedOnBackdrop = false;
+});
+
+function openRateCard() {
+ const content = id('rates-content');
+ const extRate = money(expectedRate(lookup.extFilm,''));
+ const editor = phase >= 1 && disruption === 'editor' ? 'Unavailable for this campaign.' : '£0.00/day · maximum two days.';
+ const locationRates = Object.keys(venues).map(key => {
+   const venue = venueQuote(key);
+   const support = venue.support ? money(venue.support) + ' per filming day for venue support.' : 'No separate venue filming support charge.';
+   return [venue.label, 'Hire ' + money(venue.hire) + ' for the shoot. Travel ' + money(venue.travel) +
+     ' per filming day. ' + support + ' ' + venue.journey];
+ });
+ const captions = phase >= 1 && disruption === 'captions' ?
+   'Replacement supplier ' + money(prices.rush) + ' for all five films. The internal colleague and original supplier are unavailable.' :
+   'Original supplier £300.00 for all five films, or internal £0.00 cash (uses half a colleague day).';
+ const rates = [
+   ['External filming',extRate + '/day · maximum three days. A filming day covers up to two contributors.'],
+   ['Internal filming','£0.00/day · maximum one day. Plan at least two filming days across both crew types.'],
+   ['External editing','£400.00/day · maximum five days. The five films take four editing days across both editor types.'],
+   ['Internal editing',editor],
+   ['Location, travel and filming support','Choose one venue and enter 1 on the Location line. Use its travel rate for every filming day, including internal crew days. Add venue filming support where required.'],
+   ...locationRates,
+   ['Music and assets','£250.00 for a paid package, or £0.00 for approved free assets. Use one rights-cleared package.'],
+   ['Captions and checks',captions],
+   ['Motion graphics','£400.00 for one package. Optional creative treatment.']
+ ];
+ content.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Training rates include VAT. Enter the unit rate, even when it is £0.00.'}));
+ const list = document.createElement('dl');
+ for (const [name,value] of rates) {
+   const row = document.createElement('div');
+   row.append(Object.assign(document.createElement('dt'),{textContent:name}),Object.assign(document.createElement('dd'),{textContent:value}));
+   list.append(row);
+ }
+ content.append(list);
+ startedOnBackdrop = false;
+ rateCard.showModal();
+ rateCard.scrollTop = 0;
+}
+id('rate-button').addEventListener('click',openRateCard);
+
+function compareTable(lines, name) {
+ return '<table aria-label="' + name + '"><thead><tr><th class="item" scope="col">Budget line</th><th scope="col">First approved</th><th scope="col">Final approved</th></tr></thead><tbody>' +
+    lines.map(([label,before,after]) => '<tr><th scope="row">' + label + '</th><td>' + before + '</td><td>' + after + '</td></tr>').join('') + '</tbody></table>';
+}
+
+function renderReview() {
+ setProgress('review');
+ id('sheet').hidden = true;
+ id('event').hidden = true;
+ id('review').hidden = false;
+ const [initial,,final] = approved;
+ const graphics = final.byKey.motion.quantity > 0;
+ id('reaction').innerHTML = '<p class="sender">Feedback from senior leadership · After delivery</p><h3>' +
+   (graphics ? 'Motion graphics helped explain the service' : 'The flagship film needed more visual explanation') + '</h3><p>' +
+   (graphics ? 'Leadership found the animated callouts useful for explaining what colleagues needed to do next. Consider whether the £400 package was the best use of the money.' :
+     'Leadership wanted clearer on-screen explanations of the new service and where colleagues should go next. The approved films stay as delivered and the budget stays the same. Discuss what you could agree at the brief stage next time.') + '</p>';
+ const lines = [
+   ['Location',venues[initial.byKey.location.option].label,venues[final.byKey.location.option].label],
+   ['Cash subtotal',money(initial.subtotal),money(final.subtotal)],['Contingency',money(initial.contingency) + ' (' + initial.percent + '%)',money(final.contingency) + ' (' + final.percent + '%)'],
+   ['Total budgeted',money(initial.total),money(final.total)],['Remaining cash',money(initial.remaining),money(final.remaining)]
+ ];
+ const detail = rows.map(({key,label}) => {
+   const describe = plan => {
+     const row = plan.byKey[key];
+     const choice = row.options && row.option ? row.options[row.option] + ' · ' : '';
+     return row.unused ? '—' : choice + row.quantity + ' × ' + money(row.pence) + ' = ' + money(row.amount);
+   };
+   return [label,describe(initial),describe(final)];
+ });
+ id('comparison').innerHTML = compareTable(lines,'Budget summary') +
+   '<p class="internal-time"><strong>First approved:</strong> ' + internalText(initial.internal) + '<br><strong>Final approved:</strong> ' +
+   internalText(final.internal) + '</p><details class="itemised"><summary>Compare itemised costs</summary>' + compareTable(detail,'Itemised cost comparison') + '</details>';
+ const prompts = [
+   'How did your first revision affect colleague time, contingency and what the campaign could deliver?',
+   'Why did you keep or switch venues after the update? How did the hire, journey time and filming support affect your choice?',
+   graphics ? 'Where did motion graphics add enough value to justify the cost?' : 'What would you agree with leadership before deciding whether to include motion graphics?',
+ ];
+ id('discussion').replaceChildren(...prompts.map(textContent => Object.assign(document.createElement('li'),{textContent})));
+ id('review-title').focus();
+}
+
+const restart = id('restart-dialog');
+for (const button of document.querySelectorAll('[data-restart]')) {
+ button.addEventListener('click', () => { restart.returnValue = 'cancel'; restart.showModal(); });
+}
+restart.addEventListener('close', () => {
+ if (restart.returnValue !== 'reset') return;
+ clearTimeout(announcement);
+ phase = 0;
+ disruption = '';
+ approved = [];
+ for (const control of id('grid').querySelectorAll('input,select')) control.value = '';
+ id('percent').value = 10;
+ id('review').hidden = true;
+ id('event').hidden = true;
+ id('inbox').hidden = true;
+ id('sheet').hidden = false;
+ id('sheet-title').textContent = 'Draft production budget';
+ id('submit').textContent = 'Submit to production manager';
+ id('announcer').textContent = '';
+ setLocked(false);
+ setProgress('build');
+ applyAvailability();
+ renderTotals();
+ brief.showModal();
+});
+applyAvailability();
+renderTotals();
+brief.showModal();
+</script>
+</body>
+</html>
